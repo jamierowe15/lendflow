@@ -1,0 +1,21 @@
+services:
+  credit-bureau:
+    build: ./services/credit-bureau
+    environment:
+      PARTNER_API_KEY: ${PARTNER_API_KEY:-dev-partner-key}
+      FAILURE_RATE: ${FAILURE_RATE:-0.2}   # 20% of partner calls fail -> exercises retries
+      LATENCY_MS: ${LATENCY_MS:-150}
+    ports: ["8081:8081"]
+
+  application-service:
+    build: ./services/application-service
+    depends_on: [credit-bureau]
+    environment:
+      BUREAU_URL: http://credit-bureau:8081
+      BUREAU_API_KEY: ${PARTNER_API_KEY:-dev-partner-key}
+      JWT_SECRET: ${JWT_SECRET:-local-dev-secret-change-me-0123456789}
+    ports: ["8080:8080"]
+    volumes: ["app-data:/data"]
+
+volumes:
+  app-data:
