@@ -1431,7 +1431,7 @@ Add a new route: `GET /v1/applications/{app_id}/status` that returns only `{"id"
 
 ### 11.1 Why Go
 
-**Go** (or Golang) was created at Google for network services. It compiles to a single small program file with no dependencies, starts instantly, handles many requests at once easily, and has an excellent HTTP library built in. TD lists it as a preferred skill.
+**Go** (or Golang) was created at Google for network services. It compiles to a single small program file with no dependencies, starts instantly, handles many requests at once easily, and has an excellent HTTP library built in. It is widely used for cloud services and APIs.
 
 ### 11.2 Go vs. Python: a quick translation table
 
