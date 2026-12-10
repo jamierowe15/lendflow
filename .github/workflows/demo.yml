@@ -1,0 +1,49 @@
+name: Demo
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: [".github/assets/**", "README.md"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: demo
+  cancel-in-progress: true
+
+jobs:
+  record:
+    name: Run the lab and record the output
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run the services' tests and capture the output
+        shell: bash
+        run: |
+          {
+            echo '$ go test -v -cover ./...      # credit-bureau service (Go)'
+            (cd services/credit-bureau && go test -v -cover ./... 2>&1 | grep -E '^--- (PASS|FAIL)|^ok|^FAIL' | head -12)
+            echo '$ pytest -q                    # application-service (FastAPI)'
+            (cd services/application-service && pip install -q -r requirements-dev.txt >/dev/null 2>&1 && pytest -q -p no:warnings 2>&1 | tail -1)
+            echo '$ docker compose build'
+            docker compose build -q >/dev/null 2>&1 && echo "OK  images built: $(docker compose config --services | tr '\n' ' ')" || echo "FAIL docker compose build"
+          } > demo.log || true
+      - name: Draw the demo and update the README
+        run: python3 .github/scripts/render_demo.py demo.log "lendflow - live run"
+      - name: Commit the demo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/assets/demo.svg README.md
+          git diff --cached --quiet && exit 0
+          git commit -m "docs: refresh live demo [skip ci]"
+          git pull --rebase origin main && git push origin HEAD:main
