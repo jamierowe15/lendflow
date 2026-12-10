@@ -10,7 +10,6 @@
 <p align="center"><code>Python</code> · <code>FastAPI</code> · <code>pytest</code> · <code>Go</code> · <code>Docker</code> · <code>GitHub Actions</code></p>
 <!-- polish:hero:end -->
 
-
 # LendFlow — Loan Application Processing Microservices
 
 A small but production-minded backend for **personal-loan applications**: an applicant
