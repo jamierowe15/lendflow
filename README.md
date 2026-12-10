@@ -35,6 +35,11 @@ flowchart LR
     API -. /metrics .-> M[Prometheus]
 ```
 
+<!-- polish:demo:start -->
+<p align="center"><img src=".github/assets/demo.svg" alt="Live run of this lab" width="90%"></p>
+<p align="center"><sub>Real output, recorded automatically by GitHub Actions on every change (<a href=".github/workflows/demo.yml">demo workflow</a>)</sub></p>
+<!-- polish:demo:end -->
+
 <!-- polish:toc:start -->
 ## 📑 Contents
 
