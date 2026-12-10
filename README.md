@@ -1,3 +1,5 @@
+<a id="readme-top"></a>
+
 <!-- polish:hero:start -->
 <p align="center"><img src=".github/assets/banner.svg" alt="LendFlow" width="100%"></p>
 <p align="center">
@@ -33,7 +35,22 @@ flowchart LR
     API -. /metrics .-> M[Prometheus]
 ```
 
-## Application lifecycle
+<!-- polish:toc:start -->
+## 📑 Contents
+
+- [Application lifecycle](#-application-lifecycle)
+- [Learning guide](#-learning-guide)
+- [Quick start](#-quick-start)
+- [API](#-api)
+- [Testing](#-testing)
+- [CI/CD](#-cicd)
+- [Design decisions](#-design-decisions)
+- [What I'd do next in production](#-what-id-do-next-in-production)
+- [Project layout](#-project-layout)
+- [License](#-license)
+<!-- polish:toc:end -->
+
+## ⚙️ Application lifecycle
 
 ```mermaid
 stateDiagram-v2
@@ -54,11 +71,11 @@ stateDiagram-v2
 Transitions are enforced in code (`decision.TRANSITIONS`). A final decision can't be changed,
 and an invalid move returns `409 Conflict`.
 
-## Learning guide
+## 📚 Learning guide
 
 New to the code? [docs/LECTURES.md](docs/LECTURES.md) explains every file from a beginner level.
 
-## Quick start
+## 🚀 Quick start
 
 ```bash
 docker compose up --build          # bureau on :8081, API on :8080
@@ -82,7 +99,7 @@ uvicorn app.main:app --port 8080
 
 Demo users: `alice` / `alice-pass` and `bob` / `bob-pass` (applicants), `uma` / `uma-pass` (underwriter).
 
-## API
+## 🔌 API
 
 | Method | Path | Who | Purpose |
 |---|---|---|---|
@@ -95,7 +112,7 @@ Demo users: `alice` / `alice-pass` and `bob` / `bob-pass` (applicants), `uma` / 
 | GET | `/v1/applications/{id}/audit` | underwriter | Full audit trail |
 | GET | `/healthz`, `/readyz`, `/metrics` | ops | Liveness, readiness (DB + circuit state), Prometheus metrics |
 
-## Testing
+## 🧪 Testing
 
 ```bash
 cd services/application-service && pytest --cov=app     # 33 tests, ~98% coverage
@@ -111,14 +128,14 @@ cd services/credit-bureau && go test -race -cover ./... # table-driven tests
 - **Security tests:** missing/forged JWT, wrong role, cross-user access, unexpected fields
   (e.g. a `sin` field is rejected).
 
-## CI/CD
+## ☁️ CI/CD
 
 `.github/workflows/ci.yml` runs on every push and PR:
 1. **Go:** `gofmt` check → `go vet` → `go test -race` → build
 2. **Python:** `ruff` lint → `pytest` with a **90% coverage gate**
 3. **Docker:** builds both images once the test jobs pass
 
-## Design decisions
+## 🏗️ Design decisions
 
 **Security**
 - Passwords are hashed with PBKDF2-SHA256 and a per-user salt, and compared in constant time.
@@ -160,7 +177,7 @@ cd services/credit-bureau && go test -race -cover ./... # table-driven tests
 - Prometheus counters for requests (labelled by route *template*, which keeps label
   cardinality bounded), decisions, partner call outcomes, and auth failures.
 
-## What I'd do next in production
+## 🗺️ What I'd do next in production
 - Replace local users with OIDC (e.g. Microsoft Entra ID), and use asymmetric (RS256) tokens
   verified against a JWKS endpoint.
 - Move to PostgreSQL with migrations (Alembic). The repository layer keeps that change contained.
@@ -170,7 +187,7 @@ cd services/credit-bureau && go test -race -cover ./... # table-driven tests
   (Azure Key Vault).
 - Deploy to Kubernetes (AKS) using the existing health and readiness probes.
 
-## Project layout
+## 📁 Project layout
 
 ```
 lendflow/
@@ -193,3 +210,13 @@ lendflow/
         ├── server.go               # handlers, API-key auth, failure injection
         └── server_test.go
 ```
+
+## 📄 License
+
+[MIT](LICENSE) © 2026 Jamie Rowe
+
+<!-- polish:footer:start -->
+---
+
+<p align="center">Built by <a href="https://github.com/jamierowe15">Jamie Rowe</a> · <a href="https://github.com/jamierowe15?tab=repositories">More projects</a> · <a href="#readme-top">Back to top ↑</a></p>
+<!-- polish:footer:end -->
