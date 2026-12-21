@@ -44,7 +44,6 @@ flowchart LR
 ## 📑 Contents
 
 - [Application lifecycle](#-application-lifecycle)
-- [Learning guide](#-learning-guide)
 - [Quick start](#-quick-start)
 - [API](#-api)
 - [Testing](#-testing)
@@ -75,10 +74,6 @@ stateDiagram-v2
 
 Transitions are enforced in code (`decision.TRANSITIONS`). A final decision can't be changed,
 and an invalid move returns `409 Conflict`.
-
-## 📚 Learning guide
-
-New to the code? [docs/LECTURES.md](docs/LECTURES.md) explains every file from a beginner level.
 
 ## 🚀 Quick start
 
