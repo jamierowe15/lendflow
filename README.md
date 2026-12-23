@@ -4,8 +4,8 @@
 <p align="center"><img src=".github/assets/banner.svg" alt="LendFlow" width="100%"></p>
 <p align="center">
   <a href="https://github.com/jamierowe15/lendflow/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/jamierowe15/lendflow/actions/workflows/ci.yml/badge.svg"></a>
-  <img alt="Top language" src="https://img.shields.io/github/languages/top/jamierowe15/lendflow?style=flat-square">
-  <img alt="Last commit" src="https://img.shields.io/github/last-commit/jamierowe15/lendflow?style=flat-square">
+  <a href="services"><img alt="Top language" src="https://img.shields.io/github/languages/top/jamierowe15/lendflow?style=flat-square"></a>
+  <a href="https://github.com/jamierowe15/lendflow/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/jamierowe15/lendflow?style=flat-square"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a>
 </p>
 <p align="center"><b>Loan application processing microservices - FastAPI + Go, JWT auth, decision engine, circuit breaker, audit trail, Prometheus metrics</b></p>
