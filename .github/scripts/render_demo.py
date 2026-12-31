@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Turns demo.log (real output captured by the Demo workflow) into an animated terminal
 picture, .github/assets/demo.svg, and makes sure the README shows it.
 
